@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Project Card Modal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      body {
+        background: #f6f8f6;
+      }
+
+      .reproject-card {
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .reproject-img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .reproject-card:hover .reproject-img {
+        transform: scale(1.08);
+      }
+
+      .reproject-overlay {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <!-- Project Card -->
+          <div
+            class="reproject-card"
+            data-bs-toggle="modal"
+            data-bs-target="#reprojectModal"
+            data-title="my Garden"
+            data-img="https://tse3.mm.bing.net/th/id/OIP.EOJYdvxEU_UldFqj-hJiXAHaH2?pid=Api&P=0&h=180"
+            data-description="Hi this is my data-description"
+          >
+            <img
+              src="https://tse4.mm.bing.net/th/id/OIP.WlOCZ7lbv0XzzRGAiEmxpQHaLH?pid=Api&P=0&h=180"
+              class="reproject-img"
+              alt="Modern Zen Garden"
+            />
+            <div class="reproject-overlay">My Modern Garden</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          
+          <div
+            class="reproject-card"
+            data-bs-toggle="modal"
+            data-bs-target="#reprojectModal"
+            data-title="My Blog"
+            data-img="https://tse4.mm.bing.net/th/id/OIP.36oONWNJWL3HzIOU7kZzhgHaLH?pid=Api&P=0&h=180"
+            data-description="Hi this is my Second data-description"
+          >
+            <img
+              src="https://tse1.mm.bing.net/th/id/OIP._jrKBLXnoaSC6m32y545SwHaLH?pid=Api&P=0&h=180"
+              class="reproject-img"
+              alt="Modern Zen Garden"
+            />
+
+            <div class="reproject-overlay">My Modern Blog</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="modal fade" id="reprojectModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-responsive">
+        <div class="modal-content">
+          <button
+            type="button"
+            class="btn-close ms-auto m-3"
+            data-bs-dismiss="modal"
+          ></button>
+
+          <div class="modal-body p-0 text-center">
+            <img id="remodalImage" src="" alt="" class="img-fluid w-100" />
+            <div class="p-4">
+              <h4 id="remodalTitle" class="fw-bold"></h4>
+              <p class="text-muted mt-2" id="desc">
+                Premium landscaping design crafted with precision, aesthetics,
+                and sustainability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <script>
+      const projectModal = document.getElementById("reprojectModal");
+      console.log("Ras", projectModal)
+
+      projectModal.addEventListener("show.bs.modal", function (event) {
+          const trigger = event.relatedTarget;
+          console.log("MyEvent", event)
+
+        const title = trigger.getAttribute("data-title");
+
+        const img = trigger.getAttribute("data-img");
+        const jaseer = trigger.getAttribute("data-description");
+
+        document.getElementById("remodalTitle").innerText = title;
+        document.getElementById("remodalImage").src = img;
+        document.getElementById("desc").innerText = jaseer;
+      });
+    </script>
+  </body>
+</html>

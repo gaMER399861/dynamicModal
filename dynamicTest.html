@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <title>data list</title>
+    </head>
+
+    <body>
+        <ul id="productList">
+
+        </ul>
+
+<script>
+    fetch('data.json').then(response => response.json()).then(
+        pData =>{
+            const list = document.getElementById("productList");
+            
+            pData.forEach(item =>{
+                console.log("abhishek", item)
+                const li = document.createElement('li');
+                li. innerText= item.name + " - " +   item.price;
+                list.appendChild(li)
+            })
+            
+            
+        }
+    )
+    .catch(error=> {
+        console.log(error)
+    })
+</script>
+
+
+
+    </body>
+
+</html>

@@ -1,0 +1,8 @@
+[
+
+    {"name":"Cofee", "price":120},
+    {"name":"Milk", "price":60},
+    {"name":"Horlicks", "price":30},
+    {"name":"Boost", "price":50},
+    {"name":"Bread", "price":20}
+]

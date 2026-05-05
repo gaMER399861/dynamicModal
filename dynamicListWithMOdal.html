@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <title>Social Posts</title>
+  <!-- Bootstrap 5 CSS -->
+<link href="https://jsdelivr.net" rel="stylesheet">
+
+<style>
+    
+</style>
+<body>
+<ul id="productList">
+
+</ul>
+
+<script>
+
+    fetch('data.json').then(response => response.json()).then(
+    myData => {
+        const list = document.getElementById("productList");
+            // console.log("list",list)
+        myData.forEach(item => {
+            // console.log("abhishek", item)
+            const li = document.createElement('li');
+
+            li.innerText = item.name + " - " +   item.Price;
+            console.log("ras", li)
+            list.appendChild(li)
+        
+        })
+    }).catch(error => {
+        console.log(error)
+    })
+
+</script>
+
+</body>
+</html>

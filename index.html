@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Style 3 Column Layout</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <style>
+    /* Make left & right sidebars fixed and scrollable */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding-bottom: 20px;
+    }
+
+    /* Middle column = normal scroll */
+    .feed {
+      padding: 20px 10px;
+    }
+
+    /* Hide default scrollbar (optional) */
+    .sidebar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+
+    body {
+      background: #ebecec;
+    }
+
+    .card {
+      margin-bottom: 20px;
+      
+    }
+    .navbar{
+        z-index: 1;
+    }
+    .navbar-brand img{
+        width: 100px;
+    }
+    .left input{
+        height: 32px;
+        width: 200px;
+    }
+    .middle i{
+        font-size: 25px;
+        color: #ccc;
+        margin-right: 60px;
+    }
+    .right i{
+        font-size: 25px;
+        color: black;
+       
+    }
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 15px; /* space between items */
+    }
+
+    
+    .margintop{
+        margin-top: 80px;
+    }
+    .avatar img {
+      width: 50px;
+      border-radius: 50%;
+      border: 2px solid rgb(17, 235, 163);
+    }
+    .str1 img {
+      width: 40px;
+      border-radius: 50%;
+      border: 2px solid rgb(17, 235, 163);
+    }
+    .symbols {
+      margin-left: 14%;
+      
+
+      
+    }
+    .symbols span{
+      font-size:x-large;
+      
+      
+    }
+    .left2 i {
+      display: inline-flex;          
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      background-color: #3b5998; 
+      font-size: small;   
+                
+    }
+    
+    .cardh{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .count{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px; 
+    }
+    @media (max-width: 992px) {
+      .left input{
+        display: none; 
+      }
+      .button1{
+        
+        display: contents;
+      }
+      .middle ul{
+        display: none;
+      }
+
+      
+
+
+
+
+
+    }
+    .button1{
+    background-color: #ebebeb;
+    display: none;
+    }
+    .searchImage img{
+      width: 40px;
+    }
+    .search2{
+      background-color: #ffffff;
+      height: 60px;
+      border-radius: 10px;
+    }.search2 input{
+      background-color: #ececec;
+      border-radius: 15px;
+      border-color: #ebebeb;
+      align-items: center;
+      height: 40px;
+    }
+    .btn img{
+      width: 40px;
+    }
+    .line{
+      height: 2px;
+      width: 90%;
+      
+    }
+    .button3{
+      background-color: #ccc;
+      width: 300px;
+
+    }
+    
+    .dropdown-menu{
+      background-color: #ececec;
+      width: 350px;
+      
+    }
+    .dropdownProfile{
+      background-color: white;
+      border-radius: 10px;
+    }
+    .dropdown ul li {
+      margin-top: 20px;
+    }
+   
+    
+    
+    
+    
+    
+
+
+    
+    
+  </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm fixed-top bg-white">
+        <div class="container-fluid">
+            <div class="left">
+                <a href="faceboock" class="navbar-brand me-0 pe-0"><img src="https://tse1.mm.bing.net/th/id/OIP.z3JWNGeUG9UnBuErrriUqwHaE8?pid=Api&P=0&h=180" alt=""></a>
+                <button class="btn button1  rounded-pill"><i class="fa fa-search "></i></button>
+                <input type="text" name="Search" id="sch" class="ms-0 ps-0 rounded-pill border border-lite bg-light ">
+            
+
+            </div>
+            <div class="middle">
+                <ul class="navbar-nav">
+                    <li><i class="fa fa-home nav-item " title="home"></i></li>
+                    <li><i class="fa-solid fa-users nav-item" title="friends"></i></li>
+                    <li><i class="fa-solid fa-video nav-item" title="reals"></i></li>
+                    <li><i class="fa-solid fa-user-group nav-item" title="groups"></i></li>
+                    <li><i class="fa-solid fa-gamepad nav-item" title="games"></i> </li>
+                </ul>
+
+            </div>
+            <div class="right">
+                <i class="fa-solid fa-th" title="menu"></i> <!-- Apps/Menu -->
+                <i class="fa-solid fa-comment-dots" title="messages"></i> <!-- Messages -->
+                <i class="fa-solid fa-bell" title="notification"></i> <!-- Notifications -->
+
+                <div class="dropdown dropstart">
+                    <button type="button" class="btn  dropdown-toggle" data-bs-toggle="dropdown"> <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn " class="rounded-pill"></button>
+                  <ul class="dropdown-menu me-4 mt-5">
+                    <div class="dropdownProfile ms-3 me-3">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" width="40px" alt="jnjn " class="rounded-pill ms-2 mt-2"> 
+                    <strong>Tony</strong>
+                    <div class=" bg-secondary line mt-2 ms-2"></div>
+                    <button class="btn button3 mt-2 ms-2 mb-2" type="button">see all profile</button>
+                    </div>
+
+                     <li><a class="dropdown-item" href="#"><span style="color: black;">&#9881;</span>Settings & privacy</a></li>
+                      <li><a class="dropdown-item" href="#"><span style="color: black;">&#10067;</span>Help &Support</a></li>
+                      <li><a class="dropdown-item" href="#"><span style="color: black;">&#9888;</span>Report problem</a></li>
+                      <li><a class="dropdown-item" href="#"><span style="color: black;">&#127763;</span> Display&accesabilty</a></li>
+                      <li><a class="dropdown-item" href="#"><span style="color: black;">&#9195;</span>Logout</a></li>
+
+                  </ul>
+            </div>
+
+
+
+                
+            </div>
+            
+        </div>
+           
+
+
+
+
+    </nav>
+
+    
+
+<div class="container-fluid margintop">
+  <div class="row">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="col-md-3 d-none d-md-block">
+      <div class="sidebar p-3  border-end">
+        <div class="str1 ">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Avatar</strong>
+
+        </div>
+        <p><span>&#x1F916;</span><strong>Meta AI</strong><br></p>
+        <p><span>&#x1F465;</span><strong>Friends</strong><br></p>
+        <p><span>&#x1F570;</span><strong>Memories</strong><br></p>
+        <p><span>&#x1F516;</span><strong>Save</strong><br></p>
+        <p><span>&#x1F46A;</span><strong>Group</strong></p>
+        <p><span>&#x25B6;</span><strong>Video</strong></p>
+        <p><span>&#x1F3EC;</span><strong>Marketplace</strong></p>
+        <p><span>&#x1F4F0;</span><strong>Feeds</strong></p>
+        <p><span>&#x1F4C5;</span><strong>Events</strong></p>
+        <p><span>&#x1F4CA;</span><strong>Ads Manager</strong></p>
+        <p><span>&#x1F382;</span><strong>Birthday</strong></p>
+        <p><span>&#x1F4AC;</span><strong>Chat with Ai</strong></p>
+        <p><span>&#x1F3AE;</span><strong>Gaming with video</strong></p>
+      </div>
+    </div>
+
+    <!-- CENTER FEED -->
+    <div class="col-md-6 feed">
+      <div class="search2 row">
+        <div class="col-2 searchImage mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn" class=" rounded-pill">
+
+
+        </div>
+        <div class="col-6">
+          <input type="text" placeholder="what's on your mind shadow" class="w-100 mt-2">
+
+        </div>
+        <div class="col-4">
+          <span style='font-size:36px;'>&#127909;</span>
+          <span class='far fa-file-image  txt-success' style='font-size:36px'></span>
+          <span style='font-size:36px;'>&#128522;</span>
+
+
+
+
+        </div>
+
+
+      </div> 
+      <div class="row mb-3 storry mt-3">
+       <div class="col-3">
+         <div class="position-relative rounded-4 overflow-hidden"
+             style="height:200px;width:120px; background-image:url(https://tse3.mm.bing.net/th/id/OIP.Ce1w5N-hAduYZdvsX4mh5gHaK9?pid=Api&P=0&h=180); background-size:cover; ">
+
+              <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180"class="position-absolute top-0 start-0 m-2 border border-3 border-primary rounded-circle"style="width:40px; height:40px;">
+          </div>
+        </div>
+        <div class="col-3">
+         <div class="position-relative rounded-4 overflow-hidden"
+             style="height:200px;width:120px; background-image:url(https://tse3.mm.bing.net/th/id/OIP.Ce1w5N-hAduYZdvsX4mh5gHaK9?pid=Api&P=0&h=180); background-size:cover; ">
+
+              <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180"class="position-absolute top-0 start-0 m-2 border border-3 border-primary rounded-circle"style="width:40px; height:40px;">
+          </div>
+        </div>
+        <div class="col-3">
+         <div class="position-relative rounded-4 overflow-hidden"
+             style="height:200px;width:120px; background-image:url(https://tse3.mm.bing.net/th/id/OIP.Ce1w5N-hAduYZdvsX4mh5gHaK9?pid=Api&P=0&h=180); background-size:cover; ">
+
+              <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180"class="position-absolute top-0 start-0 m-2 border border-3 border-primary rounded-circle"style="width:40px; height:40px;">
+          </div>
+        </div>
+        <div class="col-3">
+         <div class="position-relative rounded-4 overflow-hidden"
+             style="height:200px;width:120px; background-image:url(https://tse3.mm.bing.net/th/id/OIP.Ce1w5N-hAduYZdvsX4mh5gHaK9?pid=Api&P=0&h=180); background-size:cover; ">
+
+              <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180"class="position-absolute top-0 start-0 m-2 border border-3 border-primary rounded-circle"style="width:40px; height:40px;">
+          </div>
+        </div>
+        
+
+      </div>
+      
+
+      <!-- Sample posts -->
+      <div class="card "> 
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Abin124</strong> <span>അവന്റെ പ്രൊഫൈൽ ചിത്രം അപ്‌ഡേറ്റുചെയ്‌തു</span><br>
+          <span>3 days</span><br>
+          
+
+
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse1.mm.bing.net/th/id/OIP.gnUSU83bzLnbFfJthLn0LQHaHa?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+          <div class="left2">
+          <i class="fa fa-thumbs-up"></i>
+          <span>114k</span>
+          </div>
+          <div class="right2">
+          <span class="comment">10 comments</span>
+          </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Tony</strong> <span></span><br>
+          <span>Just now</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse3.mm.bing.net/th/id/OIP.Fogg7lhcOpS2p5U7VdLzYwHaK0?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>114k</span>
+            </div>
+            <div class="right2">
+              <span class="comment">10 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Caption</strong> <span></span><br>
+          <span>2 day</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse3.mm.bing.net/th/id/OIP.zSk9RMZuUS-Uk6avhTpZyQHaKg?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>114k</span>
+            </div>
+            <div class="right2">
+              <span class="comment">10 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+            </div>
+
+
+      <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Caption</strong> <span></span><br>
+          <span>one weak</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse2.mm.bing.net/th/id/OIP.ULYx-CsGGMnqEmuyoCEUygHaHa?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>114k</span>
+            </div>
+            <div class="right2">
+              <span class="comment">10 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Caption</strong> <span></span><br>
+          <span>one weak</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse1.mm.bing.net/th/id/OIP.3WVJcdaYy8HFdWAaDANQjwHaKB?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>114k</span>
+            </div>
+            <div class="right2">
+              <span class="comment">10 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Caption</strong> <span></span><br>
+          <span>one month</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse4.mm.bing.net/th/id/OIP.raJCZ85vDTelZDnG2LbH-wHaKX?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>1.24M</span>
+            </div>
+            <div class="right2">
+              <span class="comment">70 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+
+
+       <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.kfagSBcxP5kdTAx0AlB-JwHaHm?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Caption</strong> <span></span><br>
+          <span>3 year</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse3.mm.bing.net/th/id/OIP.6n13AUp082AnWdKU_kjS7AHaK-?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>1.52M</span>
+            </div>
+            <div class="right2">
+              <span class="comment">40 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <div class="card"> 
+        <div class="cardh">
+
+        
+        <div class="avatar d-flex align-items-center">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="avatar" class="m-2">
+        <div>
+          <strong>Caption</strong> <span></span><br>
+          <span>3 days</span><br>
+          
+
+
+        </div>
+        </div>
+        <div class="symbols">
+          <span>&#8230;</span>
+          <span class="ms-4 me-3">&#10005;</span> 
+        </div>
+      </div>
+          <img class="card-img" src="https://tse3.mm.bing.net/th/id/OIP.Ce1w5N-hAduYZdvsX4mh5gHaK9?pid=Api&P=0&h=180" alt="card">
+        <div class="card-body">
+          <div class="count">
+            <div class="left2">
+              <i class="fa fa-thumbs-up"></i>
+              <span>10M</span>
+            </div>
+            <div class="right2">
+              <span class="comment">440 comments</span>
+            </div>
+          </div>
+             
+          <div class="d-flex justify-content-around text-muted mt-3">
+            <div><i class="fa fa-thumbs-up"></i> Like</div>
+            <div><i class="fa fa-comment"></i> Comment</div>
+            <div><i class="fa fa-share"></i> Share</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+      
+
+      <!-- Add many more posts to show scrolling -->
+     
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="col-md-3 d-none d-md-block">
+      <div class="sidebar p-3  border-start">
+        <h5 class="mb-3">Right Sidebar</h5>
+        <div class="str1 ">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Adhithyan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Adarshraj</strong>
+        </div>
+         <div class="str1 mt-2 ">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Anirudhan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Sreenivasan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Krishnadas</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Vishnuvardhan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Mahadevan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Harikrishnan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Rajasekharan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Chandrasekharan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Gopalakrishnan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Radhakrishnan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Suryanarayanan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Padmanabhan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Devadathan</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Sreelakshmi</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Haripriya</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Krishnapriya</strong>
+        </div>
+         <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Anupama</strong>
+        </div>
+        <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Chandrika</strong>
+        </div>
+        <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Bhavani</strong>
+        </div>
+        <div class="str1 mt-2">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.jW_cIiZLeEXQuMdGgZh4OwHaHa?pid=Api&P=0&h=180" alt="jnjn">
+          <strong>Parvathy </strong>
+        </div>
+        
+
+        
+
+        
+
+        
+
+
+       
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
